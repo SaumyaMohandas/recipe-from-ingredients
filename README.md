@@ -1,6 +1,9 @@
 # Recipe from Ingredients (Fridge Chef)
 
 A simple web app: type what's in your fridge, get a recipe idea powered by AI.
+## Live Demo
+
+🚀 https://your-render-url.onrender.com
 
 Uses **Google Gemini** or **Groq** — whichever API key you configure.
 
