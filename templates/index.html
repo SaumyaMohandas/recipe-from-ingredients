@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fridge Chef — Recipe from Ingredients</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <div class="page">
+    <header class="hero">
+      <div class="hero-badge">✨ AI-powered kitchen helper</div>
+      <h1>Fridge <em>Chef</em></h1>
+      <p class="hero-sub">Tell us what's on hand — we'll cook up a recipe you'll actually want to make.</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel panel-input">
+        <div class="panel-head">
+          <span class="panel-icon">🥬</span>
+          <div>
+            <h2>Your ingredients</h2>
+            <p>Separate with commas or line breaks</p>
+          </div>
+        </div>
+
+        <form id="recipe-form">
+          <div class="field">
+            <textarea
+              id="ingredients"
+              name="ingredients"
+              rows="5"
+              placeholder="eggs, spinach, feta, garlic, olive oil…"
+              required
+            ></textarea>
+          </div>
+
+          <div class="chips" id="chip-row">
+            <span class="chips-label">Try:</span>
+            <button type="button" class="chip" data-ingredients="chicken, rice, broccoli, soy sauce">Stir-fry</button>
+            <button type="button" class="chip" data-ingredients="eggs, bread, cheese, butter">Breakfast</button>
+            <button type="button" class="chip" data-ingredients="tomato, pasta, basil, garlic">Pasta night</button>
+            <button type="button" class="chip" data-ingredients="banana, oats, honey, milk">Smoothie bowl</button>
+          </div>
+
+          <button type="submit" class="btn-primary" id="submit-btn">
+            <span class="btn-label">Create recipe</span>
+            <span class="btn-spinner hidden" aria-hidden="true"></span>
+          </button>
+        </form>
+      </section>
+
+      <section class="panel panel-result" id="result-panel">
+        <div class="panel-head">
+          <span class="panel-icon">🍳</span>
+          <div>
+            <h2>Your recipe</h2>
+            <p id="result-status">Waiting for ingredients</p>
+          </div>
+        </div>
+
+        <div id="result-body" class="result-body">
+          <div class="empty-state">
+            <div class="empty-icon">🍽️</div>
+            <p>Add ingredients on the left and hit <strong>Create recipe</strong> to see something delicious here.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Made with leftovers &amp; a little AI magic
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
